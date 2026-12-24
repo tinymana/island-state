@@ -35,6 +35,9 @@ function blank(w: World, z: number, spec: GrowSpec, x: number, y: number, lvl: n
 export function closeFirm(w: World, b: Building): void { if (b.cash > 0) w.nat.dividend += b.cash; else w.nat.foreign += b.cash; b.cash = 0; }
 export function privateCost(w: World, s: { homes: number; jobs: number }): number { return (s.homes * 42 + s.jobs * 26) * costIndex(yearF(w.day)); }
 
+/** Some old buildings are loved too well to pull down. */
+export const heritage = (b: Building): boolean => b.era <= 1 && hash2(b.x, b.y, 41) < 0.17;
+
 /** One developer looks at one plot. */
 function consider(w: World, i: number): void {
   const N = w.N, x = i % N, y = (i / N) | 0, z = w.zone[i]; if (!z || w.road[i] || w.water[i]) return;
@@ -44,8 +47,10 @@ function consider(w: World, i: number): void {
     if (cur.state === BState.ABANDONED) { if (dem > 0.12 && w.rng.chance(0.2) && netHasPort(w, cur.comp)) { cur.state = BState.ACTIVE; cur.bad = 0; openFirm(w, cur); w.dirtyB.add(cur.id); } else if (w.day - cur.bad > 900 && w.rng.chance(0.03)) { w.clearBuilding(cur); w.touch('zone'); } return; }
     // big commercial blocks change tenants when the city needs the other kind
     if (z === Z.C && cur.level === 3 && cur.state === BState.ACTIVE && w.day - cur.built > 700 && w.rng.chance(0.06)) { const to = cur.sector === 'office' && w.nat.svc.util > 1.08 ? 'shop' : cur.sector === 'shop' && cur.util < 0.6 && w.nat.demand[Z.C] > -0.2 && cur.era > 0 ? 'office' : null; if (to) { closeFirm(w, cur); cur.sector = to; openFirm(w, cur); return; } }
-    if (cur.state !== BState.ACTIVE || dem < 0.12 || w.day - cur.built < 365 * 6 || !w.rng.chance(0.10 * dem * inv)) return;
-    const { lvl } = plotLevel(w, i, z); if (lvl <= cur.level) { if (w.day - cur.built < 365 * 55 || eraOf(yearF(w.day)) <= cur.era + 1 || !w.rng.chance(0.12)) return; develop(w, x, y, z, cur.level, true); return; }
+    if (cur.state !== BState.ACTIVE) return; const age = w.day - cur.built, now = eraOf(yearF(w.day)), { lvl } = plotLevel(w, i, z);
+    // buildings of an earlier age give way to new ones, faster on valuable land; about one in six is kept as heritage
+    if (now > cur.era && age > 365 * 32 && dem > -0.25 && !heritage(cur) && w.rng.chance((lvl > cur.level ? 0.03 : 0.013) * (w.lv[i] > 120 ? 1.6 : 1) * inv)) { if (develop(w, x, y, z, Math.max(cur.level, Math.min(lvl, cur.level + 1)), true)) return; develop(w, x, y, z, cur.level, true); return; }
+    if (dem < 0.12 || age < 365 * 6 || lvl <= cur.level || heritage(cur) || !w.rng.chance(0.10 * dem * inv)) return;
     develop(w, x, y, z, cur.level + 1, true); return;
   }
   if (dem <= 0.02 || !w.rng.chance(clamp((0.12 + dem) * inv * (z === Z.R ? 1 : corp), 0, 1))) return;
@@ -65,7 +70,7 @@ function develop(w: World, x: number, y: number, z: number, lvl: number, replace
     let ok = true; const olds = new Set<Building>();
     for (let yy = ay; yy < ay + n && ok; yy++) for (let xx = ax; xx < ax + n && ok; xx++) {
       const j = yy * N + xx; if (w.zone[j] !== z) { ok = false; break; }
-      if (w.bld[j]) { const o = w.b[w.bld[j] - 1]!; if (!replace || o.kind !== 'grow' || o.zone !== z || o.level > lvl || (o.level === lvl && o.w >= n && w.day - o.built < 365 * 50) || o.state === BState.BUILDING || o.x < ax || o.y < ay || o.x + o.w > ax + n || o.y + o.d > ay + n) ok = false; else olds.add(o); }
+      if (w.bld[j]) { const o = w.b[w.bld[j] - 1]!; if (!replace || o.kind !== 'grow' || o.zone !== z || o.level > lvl || (o.level === lvl && o.w >= n && w.day - o.built < 365 * 30) || heritage(o) || o.state === BState.BUILDING || o.x < ax || o.y < ay || o.x + o.w > ax + n || o.y + o.d > ay + n) ok = false; else olds.add(o); }
       else if (!canZone(w, xx, yy).ok) ok = false;
     }
     if (!ok || spread(w, ax, ay, n, n) > 1.0 || !nearRoad(w, ax, ay, n, n, n > 1 ? 1 : 2)) continue;

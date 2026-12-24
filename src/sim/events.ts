@@ -7,7 +7,7 @@ import { closeFirm, rebuildZoneList } from './growth';
 import { distance } from './worldgen';
 import { BState, type Building, type NewsItem, type World } from './world';
 
-export interface Decision { id: string; title: string; body: string; options: { label: string; note: string; cost: number; relief: number }[] }
+export interface Decision { id: string; title: string; body: string; options: { label: string; note: string; cost: number; relief: number; effect?: 'restructure' | 'default' }[] }
 
 export function post(w: World, sec: NewsItem['sec'], head: string, body: string, weight: number, x?: number, y?: number): void {
   w.news.push({ id: w.nextNews++, day: w.day, sec, head, body, w: weight, x, y }); w.touch('news');

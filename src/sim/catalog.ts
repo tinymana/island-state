@@ -26,9 +26,9 @@ const pe = (y: number) => (y >= 1960 ? 2 : y >= 1890 ? 1 : 0);
 
 /** Costs are in 1800 prices and scale with costIndex(year). staff are government jobs. */
 export const CIVIC: CivicDef[] = [
-  D({ key: 'governor', name: "Governor's House", cat: 'landmarks', w: 3, d: 3, cost: 2500, staff: 12, upkeep: 10, sprite: s('governor'), unique: true, auto: true, radius: 12, value: 40, culture: 0.4, blurb: 'The first seat of government. Raises land value nearby.', useP: 6, useW: 4 }),
+  D({ key: 'governor', name: "Governor's House", cat: 'landmarks', w: 3, d: 3, cost: 2500, staff: 7, upkeep: 6, sprite: s('governor'), unique: true, auto: true, radius: 12, value: 40, culture: 0.4, blurb: 'The first seat of government. Raises land value nearby.', useP: 6, useW: 4 }),
   D({ key: 'capitol', name: 'National Capitol', cat: 'landmarks', w: 4, d: 4, cost: 16000, staff: 70, upkeep: 60, sprite: s('capitol'), unique: true, radius: 20, value: 80, culture: 1, minPop: 3000, days: 420, blurb: 'A golden dome for a growing republic. Lifts approval and land value across the capital.', useP: 24, useW: 12 }),
-  D({ key: 'port', name: 'Harbor', cat: 'transport', w: 3, d: 3, cost: 2600, staff: 20, upkeep: 14, place: 'coast', trade: 1300, sprite: (y, r) => `port_${pe(y)}_${r}`, days: 90, pollution: 26, blurb: 'Every import, export and immigrant passes through a harbor. Capacity grows with technology.', useP: 8, useW: 4 }),
+  D({ key: 'port', name: 'Harbor', cat: 'transport', w: 3, d: 3, cost: 2600, staff: 12, upkeep: 8, place: 'coast', trade: 1300, sprite: (y, r) => `port_${pe(y)}_${r}`, days: 90, pollution: 26, blurb: 'Every import, export and immigrant passes through a harbor. Capacity grows with technology.', useP: 8, useW: 4 }),
   D({ key: 'wharf', name: 'Fishing wharf', cat: 'transport', w: 2, d: 2, cost: 700, jobs: 14, sector: 'fish', upkeep: 0, place: 'coast', sprite: (y, r) => `wharf_${y >= 1930 ? 1 : 0}_${r}`, days: 45, blurb: 'A private fleet lands food from the coast. Catches fall if wharves crowd together.', useP: 2, useW: 2 }),
   D({ key: 'airfield', name: 'Airfield', cat: 'transport', w: 6, d: 3, cost: 9000, staff: 50, upkeep: 40, from: 1928, trade: 900, sprite: s('airfield'), days: 260, pollution: 60, blurb: 'Brings more visitors and migrants, and helps offices sell abroad.', useP: 30, useW: 8 }),
 

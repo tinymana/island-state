@@ -67,7 +67,7 @@ export function migration(w: World): void {
   a += add('tax', n.tax.income > 14 ? 'High income tax' : 'Fair taxes', clamp((13 - n.tax.income) * 0.018, -0.5, 0.15)); a += 0.22; n.appeal = clamp(a, -1, 1.7); n.appealWhy = why.sort((p, q) => Math.abs(q.v) - Math.abs(p.v));
   n.arrivals = 0; n.departures = 0;
   // departures: the unhappy, the hungry and the long unemployed
-  for (let i = H.n - 1; i >= 0; i--) { const jobless = H.lf[i] > 0 && H.w1[i] < 0; let p = 0; if (H.hap[i] < 30) p += (30 - H.hap[i]) * 0.0035; if (H.food[i] < 55) p += 0.08; if (jobless && H.sav[i] < n.wage * 0.8) p += 0.055; if (p > 0 && r.chance(p)) { n.departures += H.people(i); removeHousehold(w, i); } }
+  for (let i = H.n - 1; i >= 0; i--) { const jobless = H.lf[i] > 0 && H.w1[i] < 0; let p = 0; if (H.hap[i] < 30) p += (30 - H.hap[i]) * 0.0035; if (H.food[i] < 55) p += 0.08; if (jobless) p += H.sav[i] < n.wage * 0.8 ? 0.075 : 0.012; if (p > 0 && r.chance(p)) { n.departures += H.people(i); removeHousehold(w, i); } }
   const v = vacancies(w); let free = 0; for (const b of v) free += b.homes - b.hh;
   const wish = (3 + H.n * 0.017) * Math.max(0, n.appeal) * g.migration * (w.flags.airfield ? 1.15 : 1) * r.range(0.75, 1.25), k = Math.min(r.round(wish), Math.ceil(free * 0.55)); const big = curve([[1800, 1], [1950, 0.9], [2000, 0.55], [2050, 0.45]], y);
   for (let j = 0; j < k; j++) { const b = pickHome(w, v); if (!b) break; const ad = r.chance(0.82) ? 2 : 1, ki = ad === 2 ? r.int(1 + Math.round(3.4 * big)) : 0, sav = n.wage * r.range(1.5, 4.5); w.nat.foreign -= sav; newHousehold(w, b, ad, ki, r.chance(0.06) ? 1 : 0, 20 + r.int(22), curve(EDU_MAX, y) * r.range(0.45, 0.9), sav); n.arrivals += ad + ki; }
@@ -92,13 +92,13 @@ export function labourMarket(w: World): void {
   }
   for (const b of w.b) if (b) b.fire = 0; n.jobs = jobs; n.vac = Math.max(0, vac); n.seekers = n.lf - n.employed;
 }
-export function staffShare(w: World, cat: string, key: string): number { const f = w.nat.fund, k = key.startsWith('school') ? f.education : key === 'clinic_s' || key === 'hospital' ? f.health : key.startsWith('police') || key.startsWith('fire') ? f.safety : cat === 'leisure' || cat === 'landmarks' ? f.leisure : f.works; return clamp(k, 0.4, 1) * (w.nat.frozen ? 0.6 : 1); }
+export function staffShare(w: World, cat: string, key: string): number { const f = w.nat.fund, k = key.startsWith('school') ? f.education : key === 'clinic_s' || key === 'hospital' ? f.health : key.startsWith('police') || key.startsWith('fire') ? f.safety : cat === 'leisure' || cat === 'landmarks' ? f.leisure : f.works; return clamp(k, 0.4, 1) * (w.nat.frozen ? (k === f.works ? 0.9 : 0.7) : 1); }
 
 const FACT: [string, string][] = [['work', 'Work and wages'], ['food', 'Food on the table'], ['goods', 'Living standards'], ['water', 'Clean water'], ['power', 'Electricity'], ['health', 'Health care'], ['school', 'Schools'], ['safety', 'Crime and safety'], ['air', 'Clean air'], ['parks', 'Parks and culture'], ['tax', 'Taxes'], ['commute', 'Getting to work'], ['gov', 'System of government']];
 /** Monthly mood. The averages of each factor are what the approval report shows. */
 export function happiness(w: World): void {
   const H = w.hh, n = w.nat, y = yearF(w.day), g = GOVERNMENTS[w.cfg.government].mods, pn = powerNeed(y), wn = waterNeed(y), sum = new Float64Array(FACT.length), v = new Float64Array(FACT.length); let S = 0, W = 0, kids = 0, eld = 0, pop = 0, edu = 0, hea = 0;
-  const taxLoad = n.tax.income + n.tax.sales * 0.55 + (n.tax.property - 1) * 2.2, tax = -Math.max(-4, taxLoad - 13 - g.taxTolerance) * 0.95 - Math.max(0, taxLoad - 24) * 1.1, big = clamp((n.pop - 300) / 2500, 0, 1) + clamp((n.pop - 6000) / 40000, 0, 0.35), base = 44 + DIFFICULTY[w.cfg.difficulty].happiness;
+  const taxLoad = n.tax.income + n.tax.sales * 0.55 + (n.tax.property - 1) * 2.2, tax = -Math.max(-4, taxLoad - 14 - g.taxTolerance) * 0.95 - Math.max(0, taxLoad - 24) * 1.1, big = clamp((n.pop - 300) / 2500, 0, 1) + clamp((n.pop - 6000) / 40000, 0, 0.35), base = 44 + DIFFICULTY[w.cfg.difficulty].happiness;
   for (let i = 0; i < H.n; i++) {
     const b = w.b[H.home[i]]!, t = w.i(b.x, b.y), p = H.people(i), jb = H.w1[i] >= 0 ? w.b[H.w1[i]] : null, jobs = (H.w1[i] >= 0 ? 1 : 0) + (H.w2[i] >= 0 ? 1 : 0);
     v[0] = H.lf[i] ? (jobs / H.lf[i]) * 11 - (jobs ? 0 : 17) : 3; v[1] = (H.food[i] - 100) * 0.42 + 3; v[2] = (H.goods[i] - 50) * 0.24; v[3] = b.watered ? 3 * wn : -11 * wn; v[4] = b.powered ? 4 * pn : -13 * pn;

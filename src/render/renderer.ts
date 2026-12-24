@@ -48,7 +48,7 @@ export class Renderer {
     const gl = this.gl; this.atlas = a; gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); for (const k of ['day', 'night', 'shadow'] as const) { gl.bindTexture(gl.TEXTURE_2D, this.tex(k)); if (k === 'shadow') gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, a[k]); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, a[k]); gl.generateMipmap(gl.TEXTURE_2D); this.par(gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, 4); } gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   }
   setView(v: View): void { this.view = v; v.dirty = new Set(['all']); this.movers = new Movers(v); this.win.z = 0; this.sdirty = true; }
-  resize(): void { const c = this.canvas, d = Math.min(window.devicePixelRatio || 1, 2) * this.quality, w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); this.dpr = d; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.w = w; this.h = h; }
+  resize(): void { const c = this.canvas, d = Math.min(window.devicePixelRatio || 1, c.clientWidth < 760 ? 1.7 : 2) * this.quality, w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); this.dpr = d; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.w = w; this.h = h; }
 
   // ---------------------------------------------------------------- picking
   toWorld(cx: number, cy: number): [number, number] { return [this.cam.x + (cx - this.canvas.clientWidth / 2) / this.cam.z, this.cam.y + (cy - this.canvas.clientHeight / 2) / this.cam.z]; }

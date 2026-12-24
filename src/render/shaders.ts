@@ -60,7 +60,7 @@ void main(){
  vec3 c=mix(shal,mid,smoothstep(.02,.42,dn)); c=mix(c,deep,smoothstep(.38,1.5,dn)); c=mix(c,abyss,smoothstep(1.4,3.2,dn));
  float reef=smoothstep(.55,.75,texture(uNoise,p*.21).b)*smoothstep(.15,.4,d)*(1.-smoothstep(.7,1.2,d)); c=mix(c,vec3(.075,.400,.390),reef*.55);
  vec2 g=w1*1.0+w2*1.5+w3*(1.1+uStorm); float sw=g.x+g.y; c*=1.0+sw*(.17+uStorm*.14); float cs=clouds(p); c*=1.0-.20*cs;
- float sp=smoothstep(.34,.56,w3.x*1.35+w2.y*1.1+w1.x*.5)*(1.-cs*.8); c+=mix(vec3(.55,.75,.78),vec3(1.0,.62,.30),uSunset)*sp*mix(.10,.34,smoothstep(.16,.55,uZoom))*(1.-uNight*.75);
+ vec2 w4=texture(uNoise,p*3.7+vec2(-t*.05,t*.041)).zw-.5; float sp=smoothstep(.40,.60,w4.x*1.25+w3.y*.8+w1.x*.55)*(1.-cs*.8); c+=mix(vec3(.55,.75,.78),vec3(1.0,.62,.30),uSunset)*sp*mix(.05,.30,smoothstep(.16,.7,uZoom))*(1.-uNight*.75);
  float wv=sin((d*15.0-t*1.05)+w2.x*7.0+w1.y*5.0); float shore=1.-smoothstep(.02,.24,d); float lace=smoothstep(.42,.66,texture(uNoise,p*1.45+vec2(t*.012,-t*.009)).r); float foam=smoothstep(.80,.995,wv)*shore*(.15+.5*lace)+(1.-smoothstep(.0,.034+.018*sin(t*.8+w1.x*9.),d))*(.55+.45*lace); 
  float zf=smoothstep(.16,.5,uZoom); float cap=zf*smoothstep(.30-uStorm*.12,.42-uStorm*.10,w1.y+w3.x*.6)*smoothstep(1.2,2.4,d)*(.12+uStorm*.6)*smoothstep(.35,.6,texture(uNoise,p*1.9+t*.02).g); foam=clamp(foam+cap,0.,1.);
  c=mix(c,vec3(.95,.98,.97),foam*.85); c=mix(c,c*vec3(1.05,.80,.70)+vec3(.10,.03,.0),uSunset*.55); c*=uAmb; c+=vec3(.05,.07,.10)*uNight*max(0.,sw+.1)*.45; c=mix(c,vec3(dot(c,vec3(.33)))*vec3(.75,.88,.98),uStorm*.35);

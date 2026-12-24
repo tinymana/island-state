@@ -102,7 +102,11 @@ export class Sim {
     if (w.weather.wet < 0.27 && this.every('nDry', 365 * 3)) post(w, 'nation', 'DROUGHT WITHERS THE FIELDS', 'Months without proper rain have cut the harvest.', 5);
     if (n.crime > 26 && this.every('nCrime', 365 * 2)) post(w, 'city', 'SHOPKEEPERS BAR THEIR WINDOWS', 'Theft is rising in the crowded districts. Residents want more constables.', 5);
     if (n.pollution > 28 && this.every('nPol', 365 * 3)) post(w, 'city', 'SMOKE SETTLES OVER THE STREETS', 'Washing comes off the line grey. Families near the works report bad chests.', 4);
-    if (month === 11) { const s = n.yearRevenue - n.yearSpending; post(w, 'economy', s >= 0 ? 'YEAR ENDS WITH A SURPLUS' : 'YEAR ENDS IN DEFICIT', `The ${year} accounts show ${s >= 0 ? 'more collected than spent' : 'more spent than collected'}. ${n.debt > 0 ? `The national debt carries a ${n.credit} rating.` : 'The nation owes nothing to anyone.'}`, 3); }
+    if (month === 11) {
+      const s = n.yearRevenue - n.yearSpending, k = s / Math.max(1, n.yearRevenue), c = Math.round(Math.abs(k) * 100), debt = n.debt > 0 ? `The national debt carries a ${n.credit} rating.` : 'The nation owes nothing to anyone.';
+      const [head, body] = k > 0.2 ? ['COFFERS FULL AS THE YEAR CLOSES', `The government kept ${c} of every hundred it collected in ${year}. Expect calls for lower taxes, or for something to show for them.`] : k > 0.03 ? ['YEAR ENDS WITH A SURPLUS', `The ${year} accounts close with ${c} of every hundred collected still in the vault.`] : k > -0.03 ? ['BOOKS BALANCE, JUST', `Almost every coin collected in ${year} was spent in ${year}.`] : k > -0.2 ? ['YEAR ENDS IN DEFICIT', `For every hundred the government collected in ${year}, it spent ${100 + c}.`] : ['GOVERNMENT LIVES BEYOND ITS MEANS', `Spending ran ${c > 100 ? 'to more than double' : `${c} percent past`} the taxes collected in ${year}. Somebody will be asked to pay the difference.`];
+      post(w, 'economy', head, `${body} ${debt}`, 3);
+    }
     if (w.day - w.cfg.startYear * 365 > 365 * 99 && this.once('century')) post(w, 'front', `${nat.toUpperCase()} CELEBRATES ITS CENTENARY`, 'Fireworks burst over the harbor as five generations gathered to mark one hundred years.', 10);
   }
   private completed(b: Building): void {

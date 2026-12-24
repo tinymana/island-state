@@ -33,7 +33,7 @@ export const CIVIC: CivicDef[] = [
   D({ key: 'airfield', name: 'Airfield', cat: 'transport', w: 6, d: 3, cost: 9000, staff: 50, upkeep: 40, from: 1928, trade: 900, sprite: s('airfield'), days: 260, pollution: 60, blurb: 'Brings more visitors and migrants, and helps offices sell abroad.', useP: 30, useW: 8 }),
 
   D({ key: 'well', name: 'Public well', cat: 'utilities', cost: 120, staff: 0, upkeep: 2, water: 95, sprite: s('well'), days: 15, blurb: 'Clean water for a village. Serves everything on the same road network.' }),
-  D({ key: 'watertower', name: 'Water tower', cat: 'utilities', cost: 700, staff: 1, upkeep: 5, from: 1868, water: 520, sprite: s('watertower'), days: 40, useP: 4, blurb: 'Pressurised groundwater for a growing town.' }),
+  D({ key: 'watertower', name: 'Water tower', cat: 'utilities', cost: 700, staff: 1, upkeep: 5, from: 1868, water: 520, sprite: s('watertower'), days: 40, useP: 4, blurb: 'Pressurized groundwater for a growing town.' }),
   D({ key: 'waterworks', name: 'Waterworks', cat: 'utilities', w: 3, d: 3, cost: 3800, staff: 18, upkeep: 24, from: 1895, water: 4600, sprite: s('waterworks'), days: 150, useP: 40, blurb: 'Treats river water for a whole city. Half output if no river is within five tiles.' }),
   D({ key: 'coal', name: 'Coal power station', cat: 'utilities', w: 3, d: 3, cost: 4200, staff: 26, upkeep: 20, from: 1885, power: 2600, fuel: 0.035, pollution: 210, sprite: s('coal'), days: 200, useW: 60, blurb: 'Dependable power, heavy smoke. Burns materials bought at market price.' }),
   D({ key: 'oil', name: 'Oil power station', cat: 'utilities', w: 3, d: 3, cost: 6200, staff: 24, upkeep: 30, from: 1925, power: 5200, fuel: 0.026, pollution: 150, sprite: s('oil'), days: 220, useW: 60, blurb: 'Twice the output of coal with less smoke. Fuel costs follow world prices.' }),
@@ -52,7 +52,7 @@ export const CIVIC: CivicDef[] = [
 
   D({ key: 'plaza', name: 'Plaza', cat: 'leisure', cost: 180, upkeep: 2, park: 0.8, radius: 6, value: 18, sprite: s('plaza'), days: 20, useW: 2, blurb: 'A fountain, palms and somewhere to sit. Shops like to be near it.' }),
   D({ key: 'garden', name: 'Garden', cat: 'leisure', cost: 130, upkeep: 2, park: 0.7, radius: 5, value: 14, sprite: s('garden'), days: 15, useW: 2, blurb: 'Flowering trees. Lifts land value and mood.' }),
-  D({ key: 'park', name: 'City park', cat: 'leisure', w: 2, d: 2, cost: 620, staff: 3, upkeep: 6, park: 1, radius: 10, value: 30, sprite: s('park'), days: 45, useW: 6, blurb: 'The green heart of a neighbourhood.' }),
+  D({ key: 'park', name: 'City park', cat: 'leisure', w: 2, d: 2, cost: 620, staff: 3, upkeep: 6, park: 1, radius: 10, value: 30, sprite: s('park'), days: 45, useW: 6, blurb: 'The green heart of a neighborhood.' }),
   D({ key: 'resort', name: 'Beach resort', cat: 'leisure', w: 3, d: 3, cost: 4200, jobs: 60, sector: 'resort', from: 1905, place: 'beach', sprite: (y) => `resort_${Math.max(1, Math.min(3, eraOf(y)))}`, days: 200, useP: 40, useW: 50, blurb: 'Private hotel paid for by foreign visitors. Needs a beach within four tiles, clean air and safe streets.' }),
 
   D({ key: 'church', name: 'Mission church', cat: 'landmarks', w: 2, d: 2, cost: 900, staff: 2, upkeep: 3, culture: 0.8, radius: 14, value: 12, sprite: s('church'), days: 110, useW: 1, useP: 1, blurb: 'A gathering place. Strengthens community in the district.' }),

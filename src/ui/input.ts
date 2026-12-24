@@ -5,7 +5,7 @@ import { midH } from '../sim/world';
 import { ZONE_RGB } from '../render/view';
 import { money } from './format';
 import { sound } from '../audio/audio';
-import { act, cancelFlight, closeInspect, command, G, get, inspectAt, set, setSpeed, setTool, togglePause } from './store';
+import { act, cancelFlight, closeInspect, command, G, get, inspectAt, set, setOverlay, setSpeed, setTool, togglePause } from './store';
 import type { Command } from '../sim/sim';
 
 type Pt = { x: number; y: number };
@@ -46,8 +46,8 @@ export function attach(cv: HTMLCanvasElement): () => void {
   const zoomAt = (x: number, y: number, f: number) => { const r = G.r!, [a, b] = r.toWorld(x, y), z = Math.max(0.085, Math.min(2.2, r.cam.z * f)); r.cam.z = z; const [c, d] = r.toWorld(x, y); r.cam.x += a - c; r.cam.y += b - d; };
   let zt = 1, zp: Pt = { x: 0, y: 0 }; const onWheel = (e: WheelEvent) => { e.preventDefault(); cancelFlight(); const b = cv.getBoundingClientRect(); zp = { x: e.clientX - b.left, y: e.clientY - b.top }; zt *= Math.exp(-Math.max(-160, Math.min(160, e.deltaY * (e.deltaMode ? 30 : 1))) * 0.0016); };
   const onKey = (e: KeyboardEvent) => {
-    if (get().screen !== 'game' || (e.target as HTMLElement).closest?.('input,select,textarea')) return; const k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey) return; keys.add(k); sound.start();
-    if (k === ' ') { if ((e.target as HTMLElement).closest?.('button')) return; e.preventDefault(); togglePause(); } else if (k === '1') setSpeed(1); else if (k === '2') setSpeed(2); else if (k === '3') setSpeed(5); else if (k === '4') setSpeed(10); else if (k === 'r') (cv as any).turn(); else if (k === 'escape') { const s = get(); if (s.herald !== null) set({ herald: null }); else if (s.tool.k !== 'inspect' || s.tray) { clear(); setTool({ k: 'inspect' }, null); } else if (s.inspect) closeInspect(); else if (s.panel) set({ panel: null }); else if (s.overlay !== 'none') import('./store').then((m) => m.setOverlay('none')); else set({ menu: !s.menu }); }
+    if (get().screen !== 'game' || (e.target as HTMLElement).closest?.('input,select,textarea')) return; const k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey) return; if ((get().menu || get().herald !== null) && ' 1234'.includes(k)) return; keys.add(k); sound.start();
+    if (k === ' ') { if ((e.target as HTMLElement).closest?.('button')) return; e.preventDefault(); togglePause(); } else if (k === '1') setSpeed(1); else if (k === '2') setSpeed(2); else if (k === '3') setSpeed(5); else if (k === '4') setSpeed(10); else if (k === 'r') (cv as any).turn(); else if (k === 'escape') { const s = get(); if (s.herald !== null) set({ herald: null }); else if (s.tool.k !== 'inspect' || s.tray) { clear(); setTool({ k: 'inspect' }, null); } else if (s.inspect) closeInspect(); else if (s.panel) set({ panel: null }); else if (s.overlay !== 'none') setOverlay('none'); else set({ menu: !s.menu }); }
   };
   const offKey = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase()), blur = () => keys.clear(), ctx = (e: Event) => e.preventDefault(), leave = () => { if (!pts.size && !get().touch) { if (G.r) { G.r.marks = null; G.r.ghost = null; } set({ tag: null }); } };
   let slow = 0, snd = 0; const loop = (now: number) => {

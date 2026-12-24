@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { G } from './store';
+import { G, get, setSpeed } from './store';
 import { Icon } from './icons';
 /** Explains a number on hover, focus or tap. */
 export function Tip({ tip, children, className = '', side = 'below' }: { tip: ReactNode; children: ReactNode; className?: string; side?: 'below' | 'left' | 'above' }) {
@@ -22,3 +22,6 @@ export function Meter({ v, max = 100, tone = 'gold', label }: { v: number; max?:
 export function Factors({ list, max }: { list: { key: string; label: string; v: number }[]; max: number }) { return <div className="factors">{list.map((f) => <div key={f.key} className="factor"><span>{f.label}</span><div className="fbar"><i className={f.v >= 0 ? 'up' : 'down'} style={{ width: `${Math.min(50, (Math.abs(f.v) / max) * 50)}%` }} /></div><b>{(f.v >= 0 ? '+' : '−') + Math.abs(f.v).toFixed(max > 3 ? 1 : 2)}</b></div>)}</div>; }
 export function Close({ on, label = 'Close' }: { on: () => void; label?: string }) { return <button className="x" onClick={on} aria-label={label}><Icon n="close" s={18} /></button>; }
 export function Row({ k, v, sub, tone }: { k: ReactNode; v: ReactNode; sub?: ReactNode; tone?: string }) { return <div className={'row ' + (tone ?? '')}><span>{k}{sub && <small>{sub}</small>}</span><b>{v}</b></div>; }
+
+/** Time stands still while a full-screen page is open, and picks up at the same speed when it closes. */
+export function useHold(): void { useEffect(() => { const was = get().speed, last = get().lastSpeed, v = G.view; if (was) setSpeed(0); return () => { if (was && G.view === v && v && get().speed === 0) setSpeed(was || last); }; }, []); }

@@ -95,7 +95,7 @@ export const SPRITE_FS = HEAD + LIGHT + `
 in vec2 vPix; flat in vec2 vA; flat in vec4 vN; flat in vec4 vM; in vec2 vG; out vec4 o; uniform sampler2D uDay; uniform sampler2D uNi; uniform vec2 uDS; uniform vec2 uNS; uniform float uBias; uniform vec4 uFlag[2];
 void main(){ vec4 t=texture(uDay,(vA+vPix)/uDS,uBias); if(t.a<.04) discard; if(vM.y>=1.0&&t.a<.35&&vM.w<.5) discard;
  vec3 c=t.rgb; float cs=clouds(vG); c*=1.0-.20*cs; if(vM.z>0.) c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(.62,.58,.54),vM.z*.85); if(vM.z<0.){ float k=-vM.z; c*=mix(vec3(.88,.91,.96),vec3(1.10,1.05,.96),k); } c=mix(c,c*vec3(.80,.84,.92),uWet*.4); c*=uAmb;
- if(vN.x>=0.&&uNight*vM.x>0.){ vec2 q=(vN.xy+(vPix-vN.zw)*.5)/uNS; vec3 n=texture(uNi,q,uBias).rgb; n*=n*(1.15)+.12; c+=n*uNight*vM.x*1.05*t.a; }
+ if(vN.x>=0.&&uNight*vM.x>0.){ vec2 q=(vN.xy+(vPix-vN.zw)*.5)/uNS; vec3 n=texture(uNi,q,uBias).rgb; vec2 g=floor((vN.xy+(vPix-vN.zw)*.5)/vec2(3.,4.)); float h=fract(sin(dot(g,vec2(12.989,78.233)))*43758.5); /* not everyone is home, and lamps differ */ n*=n*.62+.17; n=mix(n,n*vec3(1.05,.83,.56),step(.35,h)*.75); n*=mix(1.,.34+.5*h,step(.5,fract(h*7.3))*smoothstep(.25,.6,n.r)); c+=n*uNight*vM.x*t.a; }
  o=vec4(c,t.a)*vM.y; if(vM.w>.5){ vec3 k=vM.w>1.5?vec3(1.,.28,.2):vec3(.45,1.,.55); o.rgb=mix(o.rgb,k*o.a,.32); } }`;
 export const SHADOW_FS = HEAD + `in vec2 vPix; flat in vec2 vA; flat in vec4 vN; flat in vec4 vM; in vec2 vG; out vec4 o; uniform sampler2D uDay; uniform vec2 uDS; uniform float uStr; void main(){ float a=texture(uDay,(vA+vPix*.5)/uDS).r*uStr*vM.y; if(a<.01)discard; o=vec4(vec3(.02,.03,.06)*a,a); }`;
 

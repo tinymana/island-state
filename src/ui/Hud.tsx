@@ -19,7 +19,7 @@ function Stat({ k, v, sub, tip, tone, cls = '' }: { k: string; v: ReactNode; sub
 export function TopBar() {
   const s = useG((g) => g.stats), cfg = useG((g) => g.cfg), speed = useG((g) => g.speed); useG((g) => g.scale); const net = sum(s.rev) - sum(s.exp), d = dateOf(s.day), un = s.unemployment;
   return <header className="top">
-    <button className="nation" onClick={() => set({ menu: true })} aria-label="Open the game menu"><Flag f={cfg.flag} w={42} /><span><b>{cfg.nation}</b><small>{cfg.capital}</small></span></button>
+    <button className="nation" onClick={() => set({ menu: true })} aria-label="Open the game menu"><Flag f={cfg.flag} w={42} /><span><b>{cfg.nation}</b><small className="cap">{cfg.capital}</small><small className="pdate">{d.day} {MONTHS[d.month].slice(0, 3)} {d.year}</small></span></button>
     <div className="stats">
       <Stat k="Treasury" v={money(s.treasury)} sub={<em className={net >= 0 ? 'good' : 'bad'}>{signed(net)}</em>} tone={s.treasury < 0 ? 'bad' : ''} tip={<><h4>Last month</h4>{top(s.rev, 4).map(([k, v]) => <Row key={k} k={k} v={'+' + money(v)} tone="good" />)}{top(s.exp, 5).map(([k, v]) => <Row key={k} k={k} v={'−' + money(v)} tone="bad" />)}<Row k="Balance" v={signed(net)} />{s.debt > 0 && <Row k="National debt" v={money(s.debt)} sub={`rated ${s.credit}, ${s.rate.toFixed(1)}% interest`} />}</>} />
       <Stat k="Population" v={int(s.pop)} tip={<><h4>Last month</h4><Row k="Arrived" v={'+' + int(s.arrivals)} /><Row k="Born" v={'+' + int(s.births)} /><Row k="Died" v={'−' + int(s.deaths)} /><Row k="Left" v={'−' + int(s.departures)} /><Row k="Homes" v={`${int(s.hh)} of ${int(s.homes)} occupied`} /></>} />

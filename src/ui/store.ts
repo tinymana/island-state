@@ -25,7 +25,9 @@ export function useG<T>(f: (s: State) => T): T { return useSyncExternalStore((c)
 
 export const link = new Link();
 export const G = { view: null as View | null, r: null as Renderer | null, atlas: null as Atlas | null, lastSave: 0, playing: false };
-export const assetBase = new URL('../', document.baseURI).href;
+/** Artwork sits beside the built code, wherever the page that loaded it lives. */
+const here = import.meta.env.DEV ? document.baseURI : import.meta.url;
+export const assetBase = new URL('../', here).href;
 
 let tid = 0;
 export function toast(text: string, bad = false): void { const id = ++tid; set({ toast: { text, bad, id } }); if (bad) sound.play('deny'); setTimeout(() => { if (S.toast?.id === id) set({ toast: null }); }, 3600); }

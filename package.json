@@ -1,7 +1,7 @@
 {
   "name": "island-state",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Island State: build a city, govern a nation, shape a civilization. A Tiny Mana Studios game.",
   "scripts": {

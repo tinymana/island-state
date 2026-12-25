@@ -70,7 +70,7 @@ A save is a JSON header plus raw typed arrays, format version 1 (`save.ts`). Slo
 
 ## Publishing
 
-`npm run build` type-checks and writes the site and the game to `docs/`, which GitHub Pages serves from `main`. All paths are relative, so any address works. `docs/source.txt` holds a fingerprint of the source; a test fails if the build is stale.
+`npm run build` type-checks and writes the site and the game to `docs/`. It also writes `index.html` and `play/index.html` at the repository root, pointing at the same files, so GitHub Pages works with either folder setting. All paths are relative, so any address works. `docs/source.txt` holds a fingerprint of the source; a test fails if the build is stale.
 
 ## Measured
 

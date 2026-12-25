@@ -6,16 +6,18 @@ Build a city. Govern a nation. Shape a civilization. A nation-building strategy 
 
 ## Put it online
 
-The finished site and game are already built in **`docs/`** on `main`.
+The finished site and game are already built on `main`.
 
-**Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder: `/docs` → Save.**
+**Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` → Save.** Either folder choice, `/ (root)` or `/docs`, works.
+
+`index.html` and `play/index.html` at the root are written by the build. Edit the ones in `src/`.
 
 A minute or two later:
 
 - Website: `https://tinymana.github.io/island-state/`
 - Game: `https://tinymana.github.io/island-state/play/`
 
-If you add a custom domain, change the address in the `og:image` line of `index.html` so shared links show the picture.
+If you add a custom domain, change the address in the `og:image` line of `src/index.html` so shared links show the picture.
 
 ## Change something
 
@@ -23,10 +25,10 @@ If you add a custom domain, change the address in the `og:image` line of `index.
 npm install
 npm run dev      # play at http://localhost:5173/play/
 npm test         # about four minutes; includes several simulated centuries
-npm run build    # checks the code and rebuilds docs/
+npm run build    # checks the code and rebuilds the site
 ```
 
-Commit `docs/` along with your change. A test fails if you forget to rebuild.
+Commit the rebuilt files along with your change. A test fails if you forget to rebuild.
 
 ## Where things are
 
@@ -36,7 +38,7 @@ Commit `docs/` along with your change. A test fails if you forget to rebuild.
 | `src/render` | The WebGL2 world |
 | `src/ui` | The interface |
 | `src/worker`, `src/save`, `src/audio` | Background thread, saves, sound |
-| `src/site`, `index.html` | The website |
+| `src/site`, `src/index.html` | The website |
 | `tools/sprites` | Blender models for every building, vehicle and tree |
 | `tests` | Automated tests |
 | `design` | Game design, architecture, data models, visual system, roadmap, asset manifest |

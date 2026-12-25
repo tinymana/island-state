@@ -32,6 +32,7 @@ Atlases in `public/sprites`: `day0.webp` 1,708 KB, `night0.webp` 164 KB, `shadow
 | `art/title.webp` | Title screen and website header, landscape |
 | `art/logo.webp` | Phone title screen, loading, website |
 | `art/hero-tall.webp` | Phone title screen and website header (cropped from the metropolis panorama) |
+| `art/hero-mid.webp` | The same panorama uncropped, for squarish screens |
 | `art/eras.webp` | Website, captioned as key art |
 | `art/icon.png` | Browser and home screen icon, cropped from the logo |
 | `art/tinymana.webp` | Studio logo |

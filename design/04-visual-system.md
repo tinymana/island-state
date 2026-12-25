@@ -39,11 +39,11 @@ Panels are lacquer with a thin brass line and a 3–4 px corner. Gold fill means
 
 | Width | Arrangement |
 |---|---|
-| Desktop | Bar on top, reports on the right, building dock below, minimap in the corner |
-| Tablet | The same, with narrower docks |
-| Phone | Two-row bar, building dock and reports stacked at the bottom, panels full height |
+| 900 px and wider | Bar on top, reports on the right, building dock below, minimap in the corner |
+| Narrower | Two-row bar, building dock and reports stacked at the bottom, panels full height |
+| Under 500 px tall (a phone held sideways) | One thin bar, reports as an icon column, one-line build choices |
 
-Map, dock and speed controls are at least 40 px on phones. On touch, placing a building shows it first and asks for confirmation.
+Map, dock and speed controls are at least 40 px on phones. Checked at every iPhone Duo shape: 382 × 580, 594 × 368, 669 × 867, 951 × 585 and 385 × 571. On touch, placing a building shows it first and asks for confirmation.
 
 ## Words
 

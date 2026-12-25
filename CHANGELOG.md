@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 (25 December 2026)
+
+- **Fixed: the live site was blank.** GitHub Pages was publishing the repository root, which held source files. The site now works from the root or from `docs/`, and a test covers both.
+- New layout for phones held sideways, and fixes at every iPhone Duo shape, folded and open
+- A "Start the clock" button, so a paused game no longer looks frozen
+- "Raise the flag" stays on screen while you set up a nation on a phone
+- Approval is visible on narrow phones without scrolling
+- The title and website art no longer crop the logo on squarish screens
+- If the game cannot load, the page says so instead of staying blank
+- Checked in WebKit, the engine iPhone browsers use
+
 ## 0.1.0 (24 December 2026)
 
 First playable version. Covers Phase 1 of the roadmap, much of Phase 2, and the first pieces of Phases 3, 5 and 6.
